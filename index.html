@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>竹孟朝聖 · 6/25 可調行程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5efe2;--bg2:#faf6ec;--paper:#fffdf8;
+  --ink:#243449;--ink2:#3a4a62;--muted:#7a7058;
+  --gold:#b07d2b;--gold-soft:#d9b25a;--gold-bg:#efe4c8;--navy:#2b3d57;
+  --old:#9c8f76;--oldbg:#efe9dc;--newbg:#f6edd6;
+  --cut:#b5603f;--keep:#5f8a5a;--bus:#3f6591;--busbg:#dce6f1;
+  --warn:#a9711f;--warnbg:#f7ecd2;--line:#e4d9c2;--edit:#d9b25a;
+  --done:#5f8a5a;--chg:#b5603f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 460px at 50% -8%,#fbf8ef 0%,var(--bg) 55%);
+  color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6;padding-bottom:80px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px}
+header{text-align:center;padding:26px 14px 10px}
+.kicker{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold);letter-spacing:2px;font-size:13px}
+h1{font-family:"Noto Serif TC",serif;font-weight:700;font-size:clamp(22px,4.6vw,30px);margin:.12em 0 .1em;color:var(--navy)}
+.sub{color:var(--muted);font-size:13.5px;max-width:640px;margin:0 auto}
+/* comparison collapsible */
+details.cmp{background:var(--paper);border:1px solid var(--line);border-radius:13px;margin:16px 0 6px;overflow:hidden}
+details.cmp>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:700;color:var(--navy);font-size:14.5px;background:var(--gold-bg)}
+details.cmp>summary::-webkit-details-marker{display:none}
+details.cmp>summary:after{content:"▸ 點開看改了什麼";float:right;color:var(--gold);font-weight:400;font-size:12.5px}
+details.cmp[open]>summary:after{content:"▾ 收合"}
+.cmp .in{padding:12px 16px}
+.ctbl{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}
+.ctbl td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+.ctbl td.o{color:var(--muted)} .ctbl td.n{color:var(--ink)} .ctbl td.n b{color:var(--gold)}
+.ctbl tr:last-child td{border:none}
+.ckrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.8px}
+.ckrow .b{border-radius:9px;padding:8px 11px}
+.ckrow .b.cut{background:#f5e7df} .ckrow .b.cut b{color:var(--cut)}
+.ckrow .b.keep{background:#e7f0e4} .ckrow .b.keep b{color:var(--keep)}
+.ckrow ul{margin:5px 0 0;padding-left:16px} .ckrow li{margin:2px 0}
+/* toolbar */
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:center;
+  padding:9px;margin:8px 0 6px;background:rgba(250,246,236,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:13px}
+.btn{background:var(--gold-bg);color:var(--gold);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-size:12.8px;font-family:inherit;cursor:pointer}
+.btn:hover{background:#e7d6ab}
+.btn.ghost{background:transparent;color:var(--muted)}
+.saved{font-size:12px;color:var(--done)} .count{font-size:12px;color:var(--muted)}
+.howto{font-size:12.5px;color:var(--muted);text-align:center;margin:2px 0 0}
+/* day card */
+.day{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:10px 13px;margin:8px 0}
+.day.k-bus,.day.k-rest{border-left-color:var(--bus)} .day.k-travel{border-left-color:var(--gold-soft)} .day.k-event{border-left-color:#9b6fae}
+.day.st-done{opacity:.7} .day.st-done .d-route{text-decoration:line-through;text-decoration-color:rgba(95,138,90,.6)}
+.day.st-chg{border-left-color:var(--chg);box-shadow:inset 3px 0 0 rgba(181,96,63,.18)}
+.day.today{box-shadow:0 0 0 2px var(--gold),0 5px 18px rgba(176,125,43,.18)}
+.d-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:2px}
+.d-date{font-weight:700;color:var(--navy);font-size:14px;min-width:58px}
+.d-num{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold);font-size:12.5px;border:1px solid var(--line);border-radius:16px;padding:0 8px;min-width:24px;text-align:center}
+.d-km{color:var(--muted);font-size:11.5px;background:var(--gold-bg);border-radius:16px;padding:1px 7px}
+.ctrl{margin-left:auto;display:flex;gap:3px}
+.ctrl button,.status{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:7px;width:25px;height:25px;font-size:12px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.ctrl button:hover{color:var(--navy);border-color:var(--gold)}
+.status{min-width:28px;font-size:13px}
+.status.s-done{color:var(--done);border-color:rgba(95,138,90,.5)} .status.s-chg{color:var(--chg);border-color:rgba(181,96,63,.5)}
+.d-route{font-size:14.5px;color:var(--ink);font-weight:500;margin:2px 0}
+.f{display:flex;gap:6px;font-size:13px;margin-top:3px;align-items:flex-start}
+.f .ic{flex:0 0 auto}
+.f.star [contenteditable]{color:var(--gold)} .f.bed [contenteditable]{color:var(--muted)}
+.f.warn{background:var(--warnbg);border-radius:8px;padding:4px 8px} .f.warn [contenteditable]{color:var(--warn)}
+.actual{margin-top:6px;background:var(--busbg);border:1px dashed #aac3df;border-radius:9px;padding:5px 9px}
+.actual .lbl{color:var(--bus);font-size:11px;font-weight:700}
+.actual-txt{display:block;font-size:13px;color:#2c4a6b;margin-top:1px;min-height:1.3em}
+[contenteditable]{outline:none;border-radius:4px;padding:0 2px;cursor:text}
+[contenteditable]:hover{background:rgba(217,178,90,.12)}
+[contenteditable]:focus{background:rgba(217,178,90,.2);box-shadow:inset 0 -1px 0 var(--edit)}
+[contenteditable]:empty:before{content:attr(data-ph);color:rgba(122,112,88,.5);font-style:italic}
+.ins{display:block;width:100%;margin-top:8px;background:transparent;border:1px dashed var(--line);color:var(--muted);border-radius:8px;padding:4px;font-size:12px;cursor:pointer;font-family:inherit}
+.ins:hover{color:var(--gold);border-color:var(--gold)}
+.legend{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:11.6px;margin:16px 0 4px}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:11.6px;text-align:center}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">My Camino · Live & Editable</div>
+  <h1 contenteditable data-meta="title">竹孟之家朝聖之路 · 6/25 出發</h1>
+  <p class="sub">修哥（50）× 諒哥（18）｜6/25 → 7/27 · 33 天｜機票已訂</p>
+</header>
+
+<details class="cmp">
+  <summary>📋 改了什麼（新舊對照）</summary>
+  <div class="in">
+    <table class="ctbl">
+      <tr><td class="k">出發 → 回程</td><td class="o">舊 6/18 → 7/27</td><td class="n"><b>新 6/25 → 7/27</b>（33 天）</td></tr>
+      <tr><td class="k">原則</td><td class="o">全程走完</td><td class="n"><b>保朝聖經典＋靈性段，只坐車跳乏味段</b></td></tr>
+      <tr><td class="k">Rioja 酒鄉</td><td class="o">走路</td><td class="n">🚌 巴士跳（不喝酒）</td></tr>
+      <tr><td class="k">乏味大草原</td><td class="o">走 Burgos→Frómista</td><td class="n">🚌 只坐車跳這段·<b>保 Frómista＋Carrión</b></td></tr>
+      <tr><td class="k">4 靈性點</td><td class="o">—</td><td class="n"><b>Grañón／Carrión 修女餐／León Benedictinas／Rabanal</b></td></tr>
+      <tr><td class="k">奔牛節</td><td class="o">只看開幕</td><td class="n"><b>看真正奔牛（7/7 鬥牛場✅）</b></td></tr>
+      <tr><td class="k">大香爐後飛巴黎</td><td class="o">7/25 當天轉機(22:35到)</td><td class="n"><b>7/26 直飛(中午到·€127)</b></td></tr>
+    </table>
+    <div class="ckrow">
+      <div class="b cut"><b>❌ 坐車跳過</b><ul><li>Rioja 酒鄉（不喝酒）</li><li>無聊大草原 Burgos→Frómista</li><li>前段休息日／容錯緩衝</li></ul></div>
+      <div class="b keep"><b>✅ 保留（全留）</b><ul><li>庇里牛斯＋寬恕之峰</li><li>4 靈性點：Grañón／Carrión 修女共餐獻唱／León Benedictinas／Rabanal 修士晚禱</li><li>Frómista 羅馬式教堂、Cruz de Ferro、O Cebreiro、最後100km</li><li>奔牛升級 7/7 鬥牛場✅、火之夜／大香爐／環法</li></ul></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin:8px 0 0">保朝聖版（2026-06-17 定案）：7/2 Grañón 共餐晚禱 → 7/3 Burgos → 7/4 坐車跳草原到 Frómista → 7/5 Carrión 修女院共餐獻唱 → 7/6 折返 Pamplona 開幕 → 7/7 奔牛 encierro→火車 León（Benedictinas 晚禱），後段照走。</p>
+  </div>
+</details>
+
+<div class="bar">
+  <span class="count" id="count"></span>
+  <button class="btn" onclick="addEnd()">＋ 加一天</button>
+  <button class="btn" onclick="expo()">⬇ 匯出備份</button>
+  <button class="btn ghost" onclick="document.getElementById('imp').click()">⬆ 匯入</button>
+  <input type="file" id="imp" accept="application/json" onchange="impo(event)">
+  <button class="btn ghost" onclick="resetAll()">↺ 還原</button>
+  <span class="saved" id="saved"></span>
+</div>
+<p class="howto">所有字可直接點改、<b>自動存</b>；狀態點切 ○計畫→✓完成→✎改過；每天有「今日實況」。⚠️ 存在本機瀏覽器，記得偶爾匯出備份。</p>
+
+<div id="list"></div>
+
+<div class="legend"><span>○計畫 ✓完成 ✎改過</span><span>🚌 巴士跳段</span><span>⭐ 精華</span><span>🛏 庇護所</span></div>
+<footer>竹孟朝聖 · 6/25 可調行程　|　改完自動存（localStorage）｜獨立頁，與線上 App 無關</footer>
+</div>
+
+<script>
+const KEY="camino625_baozhao_v2";
+const DEFAULT=[
+{"date":"6/25 四","day":"","kind":"travel","route":"桃園 ✈ 歐洲（夜飛）","km":"","star":"機場定裝照、父子出發合影","bed":"機上","warn":"EES 首次入境按指紋＋拍臉，轉接留 3h+"},
+{"date":"6/26 五","day":"","kind":"travel","route":"抵歐 → 轉 Bayonne","km":"","star":"歐洲第一餐、火車窗景","bed":"Bayonne","warn":""},
+{"date":"6/27 六","day":"","kind":"travel","route":"進 SJPP 領 credencial","km":"","star":"Porte St-Jacques 城門石板街、護照蓋首章","bed":"SJPP（早訂）","warn":""},
+{"date":"6/28 日","day":"D1","kind":"walk","route":"SJPP → Roncesvalles","km":"~25","star":"翻越庇里牛斯、雲海稜線、進西班牙界碑、傍晚朝聖者彌撒祝福","bed":"Albergue de Roncesvalles","warn":"全程最硬一天 +1,250m，防風雨衣；訂不到→Orisson 拆兩天"},
+{"date":"6/29 一","day":"D2","kind":"walk","route":"Roncesvalles → Zubiri","km":"~22","star":"下坡櫸木林、魔女橋","bed":"Segunda Etapa","warn":"下坡石頭路雨後滑，護膝＋杖"},
+{"date":"6/30 二","day":"D3","kind":"walk","route":"Zubiri → Pamplona","km":"~17","star":"進奔牛城、舊城 pintxos、主教座堂","bed":"Jesús y María","warn":"大城補給，可逛 Decathlon"},
+{"date":"7/1 三","day":"D4","kind":"walk","route":"Pamplona → Puente la Reina","km":"~24","star":"Alto del Perdón 寬恕之峰鐵雕＋風車、王后橋；順路可繞 Eunate 八角教堂","bed":"Padres Reparadores","warn":""},
+{"date":"7/2 四","day":"","kind":"bus","route":"🚌 跳 Rioja → Santo Domingo → 🙏Grañón","km":"","star":"Santo Domingo 母雞大教堂、Grañón 聖約翰堂區庇護所朝聖者共煮共餐＋教堂晚禱（全程最溫暖一夜·4 靈性點之一）","bed":"🙏San Juan Bautista 堂區庇護所（自由奉獻·現場登記早到卡位）","warn":"巴士跳過 Estella–Logroño 整段 Rioja（不喝酒）；Renfe geo-block 台灣→改 Busbud／Omio 訂"},
+{"date":"7/3 五","day":"","kind":"bus","route":"🚌 Grañón → Burgos（寄行李 Burgos→León）","km":"","star":"Burgos 主教座堂（世界遺產）尖塔森林立面、米血腸 morcilla","bed":"Casa del Cubo（10€·鄰大教堂·先到先得早到）","warn":"Grañón→Burgos ALSA／火車 1.5–2h；Correos Paq Mochila 寄大背包 Burgos→León 待領（憑護照·C/ Jardín de San Francisco 2）"},
+{"date":"7/4 六","day":"","kind":"bus","route":"🚌 Burgos → Frómista（坐車跳乏味大草原 Meseta）","km":"","star":"⭐Frómista San Martín de Tours 羅馬式教堂（1066 年·教科書範本）、黃昏石材轉金","bed":"Frómista 鎮上庇護所（San Martín／Betania）","warn":"Burgos→Frómista 無直達：Burgos→Palencia 火車 45 分再轉 Frómista 巴士／計程車，或包車"},
+{"date":"7/5 日","day":"","kind":"walk","route":"Frómista → Carrión de los Condes（🙏修女院共餐獻唱）","km":"~19","star":"⭐⭐Carrión 修女院 Parroquial Santa María 修女抱吉他帶唱歌、一一祝福、共融晚餐——全程最催淚一夜，出書必收（4 靈性點之一）","bed":"🙏Albergue Parroquial Santa María（修女院·捐獻·現場登記）","warn":"平坦好走 ~19km 半天；不想走可搭短程巴士。務必趕上修女院傍晚共餐與晚禱"},
+{"date":"7/6 一","day":"","kind":"event","route":"Carrión → Pamplona（折返）· 奔牛節開幕 Chupinazo 12:00","km":"","star":"市政廳廣場紅白人海＋香檳沖天炮、紅領巾儀式、巨人遊行、23:00 Ciudadela 國際煙火","bed":"✅Home and CoLiving Pamplona（開幕夜·已訂 €288.26·確認碼 5238227696·PIN 2407·不可退）","warn":"Carrión→Pamplona 公共約 4h（經 Palencia）或包車 3h（~€280）；中午前到廣場卡位（10:30 後擠不進）"},
+{"date":"7/7 二","day":"","kind":"event","route":"奔牛 Encierro 08:00（鬥牛場看終點）→ 13:08 火車 → León 16:53","km":"","star":"08:00 奔牛衝進鬥牛場＋小牛嬉鬧（鬥牛場 €25.80✅已訂 GP020050-249211834）、10:00 聖費爾明大遊行、🙏León Benedictinas 修女院晚禱（4 靈性點之一）","bed":"🙏León Benedictinas 修女院庇護所（Santa María de Carbajal·晚禱祝福）","warn":"✅Pamplona→León Renfe Alvia 13:08→16:53 已訂（Busbud 26085814·PNR KB7BSR）；06:30 鬥牛場排隊；León 領回寄存行李"},
+{"date":"7/8 三","day":"D5","kind":"walk","route":"León → San Martín del Camino","km":"~25","star":"光榮之橋（中世紀最長石橋）","bed":"La Huella（你×莎賓娜×Amelia 三方推）","warn":""},
+{"date":"7/9 四","day":"D6","kind":"walk","route":"San Martín → Astorga","km":"~24","star":"高第主教宮、cocido maragato","bed":"San Javier / MyWay(咖哩飯)","warn":""},
+{"date":"7/10 五","day":"D7","kind":"walk","route":"Astorga → Foncebadón","km":"~26","star":"進山、Rabanal 奉茶＋葛利果聖歌晚禱","bed":"Refugio Gaucelmo（Rabanal）","warn":"長上坡 +600m、山上低溫住宿少先訂"},
+{"date":"7/11 六","day":"D8","kind":"walk","route":"Foncebadón → Ponferrada","km":"~27","star":"Cruz de Ferro 鐵十字（1,504m 最高點）放石、聖殿騎士城堡","bed":"San Nicolás de Flüe","warn":"鐵十字後陡下石頭路極傷膝，護膝＋杖"},
+{"date":"7/12 日","day":"D9","kind":"walk","route":"Ponferrada → Villafranca","km":"~25","star":"Bierzo 酒鄉、美村","bed":"Albergue Leo(莎賓娜大推)","warn":""},
+{"date":"7/13 一","day":"D10","kind":"walk","route":"Villafranca → O Cebreiro","km":"~28","star":"O Cebreiro 凱爾特石屋村雲海、聖杯教堂","bed":"Municipal O Cebreiro","warn":"陡上 +600–700m 進加利西亞、濕冷多雨；山頂床少要早到"},
+{"date":"7/14 二","day":"D11","kind":"walk","route":"O Cebreiro → Triacastela","km":"~21","star":"長下坡綠林","bed":"Complexo Xacobeo","warn":""},
+{"date":"7/15 三","day":"D12","kind":"walk","route":"Triacastela → Sarria","km":"~18","star":"最後 100km 起點、人潮暴增","bed":"Monasterio de la Magdalena","warn":"Sarria 起床位最緊，先訂"},
+{"date":"7/16 四","day":"D13","kind":"walk","route":"Sarria → Portomarín","km":"~22","star":"水底之城 Portomarín、100km 里程碑","bed":"Ferramenteiro / Huellas","warn":""},
+{"date":"7/17 五","day":"D14","kind":"walk","route":"Portomarín → Palas de Rei","km":"~25","star":"綠林起伏","bed":"Municipal / Valín Lama","warn":""},
+{"date":"7/18 六","day":"D15","kind":"walk","route":"Palas de Rei → Arzúa","km":"~29","star":"Melide 章魚 Pulpería Ezequiel 必吃","bed":"Cima do Lugar","warn":"最長日 29km"},
+{"date":"7/19 日","day":"D16","kind":"walk","route":"Arzúa → O Pedrouzo","km":"~19","star":"尤加利森林、距聖城 20km","bed":"Mirador de Pedrouzo","warn":""},
+{"date":"7/20 一","day":"D17","kind":"walk","route":"O Pedrouzo → Santiago","km":"~20","star":"抵達大教堂＋奧布拉多伊羅廣場、12:00 朝聖者彌撒、領 Compostela","bed":"⛪⭐Parador de Santiago（走完當天·儀式感·€235）／備 Seminario Menor","warn":"中午前領 Compostela；可加大教堂屋頂導覽 €15＋榮耀之門 €15"},
+{"date":"7/21 二","day":"","kind":"event","route":"世界盡頭一日 tour","km":"","star":"Fisterra 燈塔＋K.M.0,00＋大西洋落日、船之聖母教堂、Ézaro 瀑布","bed":"Santiago（Alda·€94）","warn":"08:45 出發約 18:00 回；Civitatis 英語團 €52/人，先訂"},
+{"date":"7/22 三","day":"","kind":"travel","route":"Santiago → 波多","km":"","star":"跨國界、波多 Ribeira 河岸","bed":"波多 Ribeira","warn":"ALSA ✅已訂 08:00→10:20 Campanhã（€117.60 來回·已劃位）"},
+{"date":"7/23 四","day":"","kind":"rest","route":"波多深度休息","km":"","star":"杜羅河日落、Gaia 酒窖、Lello 書店、藍瓷","bed":"波多 Ribeira（Panorama Apartments 河景 €244／Eurostars €301）","warn":""},
+{"date":"7/24 五","day":"","kind":"event","route":"上午 ALSA 回聖城；23:30 火之夜（城內煙火＋無人機）","km":"","star":"⚠️2026 大教堂正立面投影秀停辦→改城內多點煙火＋無人機 23:30","bed":"Santiago（Casa Celsa-Barbantes ✅已訂·舊城中心 9.8）","warn":"ALSA 回 ✅09:30→14:30；聖雅各前夜·極旺"},
+{"date":"7/25 六","day":"","kind":"event","route":"大香爐 莊嚴彌撒","km":"","star":"Botafumeiro 53kg 史詩擺盪、聖雅各日皇室國家獻禮","bed":"Santiago（Casa Celsa ✅）","warn":"彌撒 10:30（非中午）含大香爐；email botafumeiro@catedraldesantiago.es 確認場次。當晚住聖城"},
+{"date":"7/26 日","day":"","kind":"event","route":"早飛巴黎 → 環法最終站","km":"","star":"Vueling 直飛 09:15→11:15、香榭麗舍衝線（約 19:30）＋蒙馬特","bed":"巴黎（Hôtel d'Amiens·北站 RER B 直達 CDG €114）","warn":"Vueling 直飛 09:15→11:15 ORY（CDG 直飛已停飛·€127）。環法看台修哥未定：Grand Palais $345／終點 Élysée $575"},
+{"date":"7/27 一","day":"","kind":"travel","route":"巴黎 ✈ 台灣","km":"","star":"護照蓋滿章、33 天回顧、父子最後合影","bed":"機上","warn":"CDG T1 10:40 回台"}
+];
+let DATA,META={title:"竹孟之家朝聖之路 · 6/25 出發"},uid=1;
+const $=s=>document.querySelector(s);
+const esc=s=>(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.days){DATA=o.days;META=o.meta||META;}}catch(e){}
+  if(!DATA)DATA=JSON.parse(JSON.stringify(DEFAULT));
+  DATA.forEach(d=>{d._id=uid++;if(!d.status)d.status="plan";if(d.actual==null)d.actual="";});}
+function save(){localStorage.setItem(KEY,JSON.stringify({meta:META,days:DATA,saved:new Date().toISOString()}));
+  const s=$("#saved");s.textContent="✓ 已存";clearTimeout(window._st);window._st=setTimeout(()=>s.textContent="",2000);}
+function todayMD(){const n=new Date();return(n.getMonth()+1)+"/"+n.getDate();}
+function isToday(d){const m=(d.date||"").trim().match(/^(\d{1,2})\/(\d{1,2})/);return m&&(m[1]+"/"+m[2])===todayMD();}
+function card(d){const sLbl={plan:"○",done:"✓",chg:"✎"}[d.status]||"○";
+  return `<div class="day k-${d.kind} st-${d.status} ${isToday(d)?'today':''}" data-id="${d._id}">
+    <div class="d-head"><span class="d-date" contenteditable data-f="date">${esc(d.date)}</span>
+    <span class="d-num" contenteditable data-f="day" data-ph="–">${esc(d.day)}</span>
+    <span class="d-km" contenteditable data-f="km" data-ph="km">${esc(d.km)}</span>
+    <span class="ctrl"><button class="status s-${d.status}" title="狀態" onclick="cyc(${d._id})">${sLbl}</button>
+    <button title="上移" onclick="mv(${d._id},-1)">↑</button><button title="下移" onclick="mv(${d._id},1)">↓</button>
+    <button title="刪除" onclick="del(${d._id})">✕</button></span></div>
+    <div class="d-route" contenteditable data-f="route" data-ph="（路段／安排）">${esc(d.route)}</div>
+    <div class="f star"><span class="ic">⭐</span><span contenteditable data-f="star" data-ph="（精華）">${esc(d.star)}</span></div>
+    <div class="f bed"><span class="ic">🛏</span><span contenteditable data-f="bed" data-ph="（庇護所）">${esc(d.bed)}</span></div>
+    <div class="f warn"><span class="ic">⚠️</span><span contenteditable data-f="warn" data-ph="（注意）">${esc(d.warn)}</span></div>
+    <div class="actual"><span class="lbl">📝 今日實況</span><span class="actual-txt" contenteditable data-f="actual" data-ph="（到了再寫：實際走法、住哪、花費、天氣、心情…）">${esc(d.actual)}</span></div>
+    <button class="ins" onclick="ins(${d._id})">＋ 在這天後面插入一天</button></div>`;}
+function render(){$("#list").innerHTML=DATA.map(card).join("");$("h1").textContent=META.title;
+  const w=DATA.filter(d=>d.day&&/^D/.test(d.day)).length,done=DATA.filter(d=>d.status==="done").length;
+  $("#count").textContent=`共 ${DATA.length} 天 · ${w} 徒步 · 完成 ${done}`;
+  const t=DATA.find(isToday);if(t){const el=document.querySelector('.day.today');if(el)el.scrollIntoView({block:"center"});}}
+function find(id){return DATA.find(d=>d._id===+id);}
+function blank(){return{_id:uid++,date:"",day:"",kind:"walk",route:"",km:"",star:"",bed:"",warn:"",actual:"",status:"plan"};}
+$("#list").addEventListener("input",e=>{const f=e.target.dataset.f;if(!f)return;const d=find(e.target.closest(".day").dataset.id);if(!d)return;d[f]=e.target.textContent;save();});
+$("h1").addEventListener("input",e=>{META.title=e.target.textContent;save();});
+function cyc(id){const d=find(id);d.status={plan:"done",done:"chg",chg:"plan"}[d.status];save();render();}
+function del(id){if(!confirm("刪除這一天？"))return;DATA=DATA.filter(d=>d._id!==id);save();render();}
+function ins(id){const i=DATA.findIndex(d=>d._id===id);DATA.splice(i+1,0,blank());save();render();}
+function addEnd(){DATA.push(blank());save();render();window.scrollTo(0,document.body.scrollHeight);}
+function mv(id,dir){const i=DATA.findIndex(d=>d._id===id),j=i+dir;if(j<0||j>=DATA.length)return;[DATA[i],DATA[j]]=[DATA[j],DATA[i]];save();render();}
+function resetAll(){if(!confirm("還原成預設 6/25 行程？你的修改會消失（先匯出備份較保險）。"))return;localStorage.removeItem(KEY);location.reload();}
+function expo(){const blob=new Blob([JSON.stringify({meta:META,days:DATA.map(({_id,...r})=>r)},null,1)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="camino-行程-"+todayMD().replace("/","-")+".json";a.click();}
+function impo(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.days)throw 0;if(!confirm("匯入會覆蓋目前內容，確定？"))return;
+    META=o.meta||META;DATA=o.days;DATA.forEach(d=>{d._id=uid++;if(!d.status)d.status="plan";if(d.actual==null)d.actual="";});
+    save();render();alert("匯入完成 ✓");}catch(e){alert("讀不到，請確認是本工具匯出的 JSON。");}};
+  r.readAsText(f);ev.target.value="";}
+load();render();
+</script>
+</body>
+</html>
